@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LockedIn | Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="index.html">
+    <div class="brand-icon">LI</div>
+    <div>
+      <div class="brand-name">Locked In</div>
+      <div class="brand-sub">Admin Control</div>
+    </div>
+  </a>
+  <ul class="navbar-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="admin-dashboard.html" class="active">Admin Panel</a></li>
+    <li><button class="btn-logout" id="logoutBtn">Log Out</button></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="avatarInitial" style="background:rgba(124,58,237,0.2);border-color:#7c3aed;color:#7c3aed;">A</div>
+      <div class="sidebar-username" id="sideUsername">Admin</div>
+      <div class="sidebar-role" style="color:#7c3aed;">Administrator</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="active" onclick="switchTab('users', this)">👥 User Management</a>
+      <a href="#" onclick="switchTab('audit', this)">📋 Audit Log</a>
+      <a href="#" onclick="switchTab('settings', this)">⚙️ System Settings</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+    <div class="dash-header">
+      <div class="dash-title" style="color:var(--text-0);">Admin <span style="color:#7c3aed;">Control Panel</span></div>
+      <div class="dash-subtitle">Full platform oversight and user management</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-grid mb-2">
+      <div class="stat-card">
+        <div class="stat-value" id="statTotal" style="color:#7c3aed;">—</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value text-green" id="statActive">—</div>
+        <div class="stat-label">Active</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value text-red" id="statLocked">—</div>
+        <div class="stat-label">Locked</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value text-amber" id="statAdmins">—</div>
+        <div class="stat-label">Admins</div>
+      </div>
+    </div>
+
+    <!-- USER MANAGEMENT TAB -->
+    <div id="tab-users" class="tab-content active">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <div class="card-title" style="margin-bottom:0;">👥 User Management</div>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="searchUsers" class="form-control" placeholder="Search users..." style="width:200px;padding:7px 12px;font-size:12px;" />
+            <button class="btn btn-primary btn-sm" onclick="loadUsers()">↻ Refresh</button>
+          </div>
+        </div>
+        <div id="usersAlert" style="margin-bottom:8px;"></div>
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="usersTable">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>OTP</th>
+                <th>Last Login</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="7" style="color:var(--text-3);text-align:center;">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT LOG TAB -->
+    <div id="tab-audit" class="tab-content">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <div class="card-title" style="margin-bottom:0;">📋 Global Audit Log</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="auditFilter" class="form-control" style="width:180px;padding:7px 12px;font-size:12px;">
+              <option value="">All Events</option>
+              <option>LOGIN_SUCCESS</option>
+              <option>LOGIN_FAILED</option>
+              <option>ACCOUNT_LOCKED</option>
+              <option>OTP_SENT</option>
+              <option>OTP_VERIFIED</option>
+              <option>PASSWORD_CHANGED</option>
+              <option>ACCOUNT_CREATED</option>
+              <option>LOGOUT</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="loadGlobalAudit()">↻ Refresh</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>User</th>
+                <th>Event</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody">
+              <tr><td colspan="4" style="color:var(--text-3);text-align:center;">Loading audit log...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYSTEM SETTINGS TAB -->
+    <div id="tab-settings" class="tab-content">
+      <div class="card mb-2">
+        <div class="card-title">⚙️ System Settings</div>
+        <div id="sysAlert"></div>
+        <div class="toggle-wrap">
+          <div>
+            <div class="toggle-label">Enforce OTP for all users</div>
+            <div class="toggle-desc">Override individual OTP settings — all users must verify via email.</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="globalOTP" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="divider"></div>
+        <div class="toggle-wrap">
+          <div>
+            <div class="toggle-label">Require Security Question</div>
+            <div class="toggle-desc">All users must set a security question on next login.</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="globalSecQ" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="divider"></div>
+        <button class="btn btn-primary btn-sm" id="saveSettingsBtn">Save Settings</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👑 Create Admin Account</div>
+        <div id="createAdminAlert"></div>
+        <p style="font-family:var(--font-mono);font-size:11px;color:var(--text-2);margin-bottom:1rem;">Promote a registered user to admin role by their UID or email.</p>
+        <div class="form-group">
+          <label class="form-label">User Email</label>
+          <input type="text" id="promoteEmail" class="form-control" placeholder="user@domain.com" />
+        </div>
+        <button class="btn btn-primary btn-sm" id="promoteBtn">Promote to Admin</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<!-- User Detail Modal -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal">
+    <div class="modal-title">👤 User Details</div>
+    <div id="modalContent"></div>
+    <div class="divider"></div>
+    <div style="display:flex;justify-content:flex-end;">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script src="firebase-config.js"></script>
+<script>
+  // Safely initialize Firebase after the scripts have loaded
+  initFirebase();
+
+  let currentAdmin = null;
+  let allUsers = [];
+
+  // Auth guard — admin only
+  auth.onAuthStateChanged(async user => {
+    if (!user) { window.location.href = 'login.html'; return; }
+    const doc = await db.collection('users').doc(user.uid).get();
+    const data = doc.data();
+    if (!data || data.role !== 'admin') { window.location.href = 'user-dashboard.html'; return; }
+    currentAdmin = user;
+    document.getElementById('sideUsername').textContent = data.displayUsername || user.email;
+    document.getElementById('avatarInitial').textContent = (data.displayUsername || user.email)[0].toUpperCase();
+    loadUsers();
+    loadGlobalAudit();
+    loadSettings();
+  });
+
+  function switchTab(name, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById(`tab-${name}`).classList.add('active');
+    if (el) el.classList.add('active');
+    if (name === 'audit') loadGlobalAudit();
+  }
+
+  // ── Load Users ──
+  async function loadUsers() {
+    const snap = await db.collection('users').get();
+    allUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    // Stats
+    const locked = allUsers.filter(u => u.locked).length;
+    const admins = allUsers.filter(u => u.role === 'admin').length;
+    document.getElementById('statTotal').textContent = allUsers.length;
+    document.getElementById('statActive').textContent = allUsers.length - locked;
+    document.getElementById('statLocked').textContent = locked;
+    document.getElementById('statAdmins').textContent = admins;
+
+    renderUsers(allUsers);
+  }
+
+  function renderUsers(users) {
+    const tbody = document.getElementById('usersBody');
+    tbody.innerHTML = '';
+    if (!users.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="color:var(--text-3);text-align:center;">No users found.</td></tr>';
+      return;
+    }
+    users.forEach(u => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <div style="font-weight:600;color:var(--text-0);">${u.displayUsername || u.username || '—'}</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-3);">${u.uid?.slice(0,12)}...</div>
+        </td>
+        <td style="color:var(--text-1);">${u.email || '—'}</td>
+        <td>
+          ${u.role === 'admin'
+            ? '<span class="badge" style="background:rgba(124,58,237,0.2);color:#a78bfa;border:1px solid rgba(124,58,237,0.4);">Admin</span>'
+            : '<span class="badge badge-cyan">User</span>'}
+        </td>
+        <td>
+          ${u.locked
+            ? '<span class="badge badge-red">🔒 Locked</span>'
+            : '<span class="badge badge-green">✔ Active</span>'}
+        </td>
+        <td>
+          ${u.otpEnabled !== false
+            ? '<span class="badge badge-green">On</span>'
+            : '<span class="badge badge-amber">Off</span>'}
+        </td>
+        <td style="color:var(--text-2);font-size:11px;">${formatTs(u.lastLogin)}</td>
+        <td>
+          <div class="action-btns">
+            <button class="btn btn-ghost btn-sm" onclick="viewUser('${u.id}')">View</button>
+            ${u.locked
+              ? `<button class="btn btn-primary btn-sm" onclick="toggleLock('${u.id}', false)">Unlock</button>`
+              : `<button class="btn btn-danger btn-sm" onclick="toggleLock('${u.id}', true)">Lock</button>`}
+            <button class="btn btn-sm" style="border:1px solid var(--amber);color:var(--amber);background:transparent;" onclick="forceReset('${u.id}')">Reset Pwd</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Search
+  document.getElementById('searchUsers').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    const filtered = allUsers.filter(u =>
+      (u.email || '').toLowerCase().includes(q) ||
+      (u.username || '').toLowerCase().includes(q) ||
+      (u.displayUsername || '').toLowerCase().includes(q)
+    );
+    renderUsers(filtered);
+  });
+
+  // ── Toggle Lock ──
+  async function toggleLock(uid, lock) {
+    await db.collection('users').doc(uid).update({ locked: lock });
+    await logAuditEvent(currentAdmin.uid, lock ? 'ACCOUNT_LOCKED' : 'ACCOUNT_UNLOCKED', `Admin ${lock ? 'locked' : 'unlocked'} user ${uid}`);
+    showAlert(document.getElementById('usersAlert'), `Account ${lock ? 'locked' : 'unlocked'} successfully.`, lock ? 'warn' : 'success');
+    loadUsers();
+  }
+
+  // ── Force Password Reset ──
+  async function forceReset(uid) {
+    await db.collection('users').doc(uid).update({ forcePasswordReset: true });
+    await logAuditEvent(currentAdmin.uid, 'FORCE_RESET', `Admin forced password reset for ${uid}`);
+    showAlert(document.getElementById('usersAlert'), 'Password reset enforced. User will be prompted on next login.', 'success');
+  }
+
+  // ── View User ──
+  async function viewUser(uid) {
+    const doc = await db.collection('users').doc(uid).get();
+    const u = doc.data();
+    const auditSnap = await db.collection('users').doc(uid).collection('auditLog')
+      .orderBy('timestamp','desc').limit(5).get();
+
+    let auditRows = '';
+    auditSnap.forEach(d => {
+      const ev = d.data();
+      auditRows += `<tr>
+        <td>${formatTs(ev.timestamp)}</td>
+        <td><span class="badge ${getBadgeClass(ev.event)}">${ev.event}</span></td>
+      </tr>`;
+    });
+
+    document.getElementById('modalContent').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+        <div>
+          <div class="form-label">Username</div>
+          <div style="font-family:var(--font-mono);font-size:13px;color:var(--text-0);">${u.displayUsername || '—'}</div>
+        </div>
+        <div>
+          <div class="form-label">Email</div>
+          <div style="font-family:var(--font-mono);font-size:13px;color:var(--text-0);">${u.email || '—'}</div>
+        </div>
+        <div>
+          <div class="form-label">Role</div>
+          <div>${u.role === 'admin' ? '<span class="badge" style="background:rgba(124,58,237,0.2);color:#a78bfa;border:1px solid rgba(124,58,237,0.3);">Admin</span>' : '<span class="badge badge-cyan">User</span>'}</div>
+        </div>
+        <div>
+          <div class="form-label">Status</div>
+          <div>${u.locked ? '<span class="badge badge-red">🔒 Locked</span>' : '<span class="badge badge-green">✔ Active</span>'}</div>
+        </div>
+        <div>
+          <div class="form-label">OTP</div>
+          <div>${u.otpEnabled !== false ? '<span class="badge badge-green">Enabled</span>' : '<span class="badge badge-amber">Disabled</span>'}</div>
+        </div>
+        <div>
+          <div class="form-label">Security Q</div>
+          <div>${u.securityQuestion ? '<span class="badge badge-green">Set</span>' : '<span class="badge badge-amber">Not set</span>'}</div>
+        </div>
+        <div>
+          <div class="form-label">Created</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-2);">${formatTs(u.createdAt)}</div>
+        </div>
+        <div>
+          <div class="form-label">Last Login</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-2);">${formatTs(u.lastLogin)}</div>
+        </div>
+      </div>
+      <div class="form-label" style="margin-bottom:8px;">Recent Activity</div>
+      <table class="data-table">
+        <thead><tr><th>Time</th><th>Event</th></tr></thead>
+        <tbody>${auditRows || '<tr><td colspan="2" style="color:var(--text-3);">No events.</td></tr>'}</tbody>
+      </table>
+    `;
+    document.getElementById('userModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('userModal').classList.remove('open');
+  }
+  document.getElementById('userModal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('userModal')) closeModal();
+  });
+
+  function getBadgeClass(event) {
+    if (!event) return 'badge-amber';
+    if (event.includes('FAIL') || event.includes('LOCK')) return 'badge-red';
+    if (event.includes('SUCCESS') || event.includes('VERIFIED') || event.includes('CREATED')) return 'badge-green';
+    if (event.includes('SENT') || event.includes('CHANGED') || event.includes('UNLOCKED')) return 'badge-cyan';
+    return 'badge-amber';
+  }
+
+  // ── Global Audit Log ──
+  async function loadGlobalAudit() {
+    const filter = document.getElementById('auditFilter')?.value;
+    const usersSnap = await db.collection('users').get();
+    const tbody = document.getElementById('auditBody');
+    tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-3);">Loading...</td></tr>';
+
+    // Gather all audit events from all users
+    let events = [];
+    for (const userDoc of usersSnap.docs) {
+      const userData = userDoc.data();
+      let q = db.collection('users').doc(userDoc.id).collection('auditLog').orderBy('timestamp','desc').limit(10);
+      const snap = await q.get();
+      snap.forEach(d => {
+        events.push({ ...d.data(), userEmail: userData.email, username: userData.displayUsername });
+      });
+    }
+
+    // Sort by timestamp desc
+    events.sort((a, b) => {
+      const ta = a.timestamp?.toDate?.() || new Date(0);
+      const tb = b.timestamp?.toDate?.() || new Date(0);
+      return tb - ta;
+    });
+
+    // Filter
+    if (filter) events = events.filter(e => e.event === filter);
+
+    tbody.innerHTML = '';
+    if (!events.length) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-3);text-align:center;">No events found.</td></tr>';
+      return;
+    }
+
+    events.slice(0, 50).forEach(e => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="white-space:nowrap;">${formatTs(e.timestamp)}</td>
+        <td style="color:var(--text-1);">${e.username || e.userEmail || '—'}</td>
+        <td><span class="badge ${getBadgeClass(e.event)}">${e.event || '—'}</span></td>
+        <td style="color:var(--text-2);">${e.detail || '—'}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('auditFilter')?.addEventListener('change', loadGlobalAudit);
+
+  // ── Load / Save Settings ──
+  async function loadSettings() {
+    try {
+      const doc = await db.collection('system').doc('settings').get();
+      if (doc.exists) {
+        const s = doc.data();
+        document.getElementById('globalOTP').checked = s.enforceOTP || false;
+        document.getElementById('globalSecQ').checked = s.requireSecQ || false;
+      }
+    } catch(e) {}
+  }
+
+  document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
+    const enforceOTP = document.getElementById('globalOTP').checked;
+    const requireSecQ = document.getElementById('globalSecQ').checked;
+    await db.collection('system').doc('settings').set({ enforceOTP, requireSecQ }, { merge: true });
+    await logAuditEvent(currentAdmin.uid, 'SETTINGS_UPDATED', 'System settings changed by admin');
+    showAlert(document.getElementById('sysAlert'), 'Settings saved.', 'success');
+  });
+
+  // ── Promote to Admin ──
+  document.getElementById('promoteBtn').addEventListener('click', async () => {
+    const email = document.getElementById('promoteEmail').value.trim();
+    const alert = document.getElementById('createAdminAlert');
+    if (!email) return showAlert(alert, 'Enter a user email.', 'error');
+
+    const snap = await db.collection('users').where('email', '==', email).get();
+    if (snap.empty) return showAlert(alert, 'No user found with that email.', 'error');
+
+    const uid = snap.docs[0].id;
+    await db.collection('users').doc(uid).update({ role: 'admin' });
+    await logAuditEvent(currentAdmin.uid, 'ROLE_CHANGED', `${email} promoted to admin`);
+    showAlert(alert, `${email} has been promoted to admin.`, 'success');
+    document.getElementById('promoteEmail').value = '';
+    loadUsers();
+  });
+
+  // ── Logout ──
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    if (currentAdmin) {
+      await endSession(currentAdmin.uid);
+      await logAuditEvent(currentAdmin.uid, 'LOGOUT', 'Admin logged out');
+    }
+    await auth.signOut();
+    window.location.href = 'login.html';
+  });
+</script>
+</body>
+</html>

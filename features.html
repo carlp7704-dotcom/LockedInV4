@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LockedIn | Platform Features</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="index.html">
+    <div class="brand-icon">LI</div>
+    <div>
+      <div class="brand-name">Locked In</div>
+      <div class="brand-sub">Security System Demo</div>
+    </div>
+  </a>
+  <ul class="navbar-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="features.html" class="active">Platform</a></li>
+    <li><a href="register.html">Create Account</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="about-hero">
+    <p class="section-label">Platform Features</p>
+    <h1 class="section-title">Everything LockedIn offers</h1>
+    <p style="color:var(--text-1);font-size:18px;line-height:1.7;max-width:600px;margin:0 auto;">
+      A full-stack authentication demo built on Firebase — layered security, real audit trails, and role-based access control.
+    </p>
+  </div>
+
+  <div class="about-content">
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:3rem;">
+
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <div class="feature-title">3-Layer Authentication</div>
+        <p class="feature-desc">Password → Security Question → Email OTP. All three must clear for access to be granted — each layer independent of the others.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📧</div>
+        <div class="feature-title">Email OTP via EmailJS</div>
+        <p class="feature-desc">One-time passwords are dispatched in real-time through EmailJS with a 5-minute expiry window and a resend cooldown timer.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Account Lockout</div>
+        <p class="feature-desc">After 5 consecutive failed login attempts, an account is automatically locked and requires admin intervention to unlock.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔑</div>
+        <div class="feature-title">Password Recovery</div>
+        <p class="feature-desc">A guided 3-step recovery flow: verify your email, confirm your OTP code, then reset your password through a secure Firebase link.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👑</div>
+        <div class="feature-title">Admin Control Panel</div>
+        <p class="feature-desc">Administrators can view all users, lock/unlock accounts, force password resets, promote users to admin, and review the global audit log.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <div class="feature-title">Full Audit Trail</div>
+        <p class="feature-desc">Every meaningful action is timestamped and written to Firestore — logins, OTP sends, failed attempts, password changes, and more.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🖥️</div>
+        <div class="feature-title">Session Tracking</div>
+        <p class="feature-desc">Active sessions are tracked per device and browser. Users can review and remotely terminate any session from their dashboard.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🛡</div>
+        <div class="feature-title">Security Question</div>
+        <p class="feature-desc">An optional but encouraged second knowledge factor. Users set their question at registration or any time in their account settings.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <div class="feature-title">Firebase Backend</div>
+        <p class="feature-desc">Built on Firebase Authentication and Cloud Firestore — no custom server required, with enterprise-grade security rules and real-time sync.</p>
+      </div>
+
+    </div>
+
+    <h3>Tech Stack</h3>
+    <p>Firebase Authentication handles credential verification and account management. Cloud Firestore stores user profiles, audit logs, and session records in structured subcollections. EmailJS delivers OTP codes directly from the browser without a backend. All frontend files are plain HTML, CSS, and vanilla JavaScript.</p>
+
+    <h3>Privacy & Terms</h3>
+    <p>LockedIn is a security system demonstration project. No personal data is shared with third parties. All data is stored in the Firebase project owned by the application developer. This platform is intended for educational and demonstrational purposes only.</p>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-copy">© 2026 LockedIn. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="features.html">Privacy</a>
+        <a href="features.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

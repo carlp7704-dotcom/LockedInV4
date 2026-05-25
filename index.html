@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LockedIn</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="navbar-brand" href="index.html">
+    <div class="brand-icon">LI</div>
+    <div>
+      <div class="brand-name">Locked In</div>
+      <div class="brand-sub">Security System Demo </div>
+    </div>
+  </a>
+  <ul class="navbar-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li id="navRegister"><a href="register.html">Create Account</a></li>
+    <li id="navLogin"><a href="login.html">Sign In</a></li>
+    <li id="navDashboard" class="hidden"><a href="user-dashboard.html" id="dashLink">Dashboard</a></li>
+    <li id="navLogout" class="hidden"><button class="btn-logout" id="logoutBtn">Log Out</button></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">Layered Authentication &bull; OTP &bull; Advanced Security</div>
+    <h1>Enterprise-grade<br/>security. <span class="accent">Minimal</span><br/>friction.</h1>
+    <p class="hero-sub">LockedIn delivers zero-trust authentication with layered verification, real-time session tracking, and intuitive admin controls.</p>
+    <div class="hero-actions">
+      <a href="login.html" class="btn btn-primary">Enter Portal</a>
+      <a href="register.html" class="btn btn-ghost">Request Clearance</a>
+    </div>
+    <div class="hero-features">
+      <div class="hero-feature">
+        <div class="hero-feature-icon">Email OTP</div>
+        <div class="hero-feature-text">Verification delivered via email</div>
+      </div>
+      <div class="hero-feature">
+        <div class="hero-feature-icon">Role Control</div>
+        <div class="hero-feature-text">Separate user & admin paths</div>
+      </div>
+      <div class="hero-feature">
+        <div class="hero-feature-icon">Session Tracking</div>
+        <div class="hero-feature-text">Monitor devices & audit events</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section">
+    <p class="section-label">Platform Overview</p>
+    <h2 class="section-title">Command-center visibility</h2>
+    <p style="color:var(--text-1);font-size:16px;max-width:560px;">Access logs, security settings, and recovery flows in one elegant interface.</p>
+
+    <div class="stats-bar">
+      <div class="stats-item">
+        <div class="stats-num">3</div>
+        <div class="stats-label">Auth Layers</div>
+      </div>
+      <div class="stats-item">
+        <div class="stats-num">2</div>
+        <div class="stats-label">Dashboards</div>
+      </div>
+      <div class="stats-item">
+        <div class="stats-num">2</div>
+        <div class="stats-label">Recovery Paths</div>
+      </div>
+      <div class="stats-item">
+        <div class="stats-num">∞</div>
+        <div class="stats-label">Audit Events</div>
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <div class="feature-title">Authentication Suite</div>
+        <p class="feature-desc">Passwords, security questions, and email OTP combine into a layered login process that stops unauthorized access cold.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👑</div>
+        <div class="feature-title">Administrative Control</div>
+        <p class="feature-desc">Admins can manage users, review audit logs, unlock accounts, force password resets, and enforce security policies.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <div class="feature-title">Account Recovery</div>
+        <p class="feature-desc">Forgotten credentials are handled through a guided recovery flow with OTP verification and secure reset steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <div class="brand-icon">LI</div>
+          <span style="font-family:var(--font-display);font-size:12px;letter-spacing:2px;color:var(--text-1)">LockedIn</span>
+        </div>
+        <div class="footer-copy">© 2026 LockedIn. All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="features.html">Privacy</a>
+        <a href="features.html">Terms</a>
+        <a href="features.html">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script src="firebase-config.js"></script>
+<script>
+  // Safely initialize Firebase after the scripts have loaded
+  initFirebase(); 
+  initEmailJS();
+  if (auth) {
+    auth.onAuthStateChanged(async user => {
+      if (user) {
+        document.getElementById('navRegister').classList.add('hidden');
+        document.getElementById('navLogin').classList.add('hidden');
+        document.getElementById('navLogout').classList.remove('hidden');
+        document.getElementById('navDashboard').classList.remove('hidden');
+        // Check role for dashboard link
+        try {
+          const doc = await db.collection('users').doc(user.uid).get();
+          const data = doc.data();
+          if (data && data.role === 'admin') {
+            document.getElementById('dashLink').href = 'admin-dashboard.html';
+          }
+        } catch(e) {}
+      }
+    });
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await auth.signOut();
+      window.location.reload();
+    });
+  }
+</script>
+</body>
+</html>

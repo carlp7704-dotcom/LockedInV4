@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LockedIn| About</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="index.html">
+    <div class="brand-icon">LI</div>
+    <div>
+      <div class="brand-name">Locked In</div>
+      <div class="brand-sub">Security System Demo</div>
+    </div>
+  </a>
+  <ul class="navbar-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="features.html">Platform</a></li>
+    <li><a href="register.html">Create Account</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+
+<div class="about-hero">
+  <p class="section-label">About Locked In</p>
+  <h1 class="section-title">Security System Demo</h1>
+  <p style="color:var(--text-1);font-size:18px;line-height:1.7;max-width:600px;margin:0 auto;">
+   LockedIn was built on the premise that no identity should be trusted by default — every authentication attempt must be verified through multiple independent layers.
+  </p>
+</div>
+
+<div class="about-content">
+  <h3>The Philosophy</h3>
+  <p>Traditional authentication relies on a single password — a single point of failure. LockedIn layers three independent verification mechanisms: something you know (password), something you remember (security question), and something you receive (OTP). Breaking through one layer leaves the others intact.</p>
+
+  <h3>The Stack</h3>
+  <p>LockedIn is powered by Firebase Authentication and Cloud Firestore, providing enterprise-grade infrastructure for identity management, real-time data, and audit event storage. Email OTPs are delivered through EmailJS, keeping verification seamless without backend servers.</p>
+
+  <h3>Admin & User Roles</h3>
+  <p>The platform ships with two distinct roles. Regular users get a personal dashboard with session tracking, audit logs, and self-service security settings. Administrators get a full control panel — user management, lock/unlock accounts, force password resets, and system-wide policies.</p>
+
+  <h3>Audit Transparency</h3>
+  <p>Every meaningful action — logins, failed OTP attempts, password changes, session terminations — is written to an immutable audit log in Firestore. Users can review their own history. Admins see the full platform picture.</p>
+
+  <div style="margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+    <div class="card">
+      <div class="feature-icon">🔐</div>
+      <div class="feature-title">3-Layer Auth</div>
+      <p class="feature-desc">Password → Security Question → Email OTP. All three must clear before access is granted.</p>
+    </div>
+    <div class="card">
+      <div class="feature-icon">🔥</div>
+      <div class="feature-title">Firebase Backend</div>
+      <p class="feature-desc">Firebase Auth + Firestore: zero server management, real-time sync, and enterprise-grade reliability.</p>
+    </div>
+    <div class="card">
+      <div class="feature-icon">📋</div>
+      <div class="feature-title">Full Audit Trail</div>
+      <p class="feature-desc">Every event timestamped and stored. Searchable, filterable, and tamper-evident.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 LockedIn. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="features.html">Privacy</a>
+      <a href="features.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</body>
+</html>
